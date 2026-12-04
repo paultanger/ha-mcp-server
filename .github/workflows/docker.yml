@@ -1,11 +1,11 @@
 name: Docker Build & Push (edge)
 
-# Tracks master HEAD as :edge. Release-tagged images (:latest, :X.Y.Z) are
+# Tracks main HEAD as :edge. Release-tagged images (:latest, :X.Y.Z) are
 # built by release.yml on tag push to keep the release pipeline atomic.
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 env:
@@ -33,7 +33,7 @@ jobs:
           tags: |
             # Immutable SHA reference
             type=sha,format=long
-            # :edge tracks master HEAD
+            # :edge tracks main HEAD
             type=raw,value=edge
 
       - name: Login to Docker Hub

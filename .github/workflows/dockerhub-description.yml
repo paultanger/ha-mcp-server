@@ -5,7 +5,7 @@ name: Sync Docker Hub Description
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - README.md
       - .github/workflows/dockerhub-description.yml
